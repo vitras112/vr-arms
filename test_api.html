@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест API</title>
+<style>
+  body { font-family: monospace; background: #0a0b0f; color: #e8ecf5; padding: 24px; }
+  h2   { color: #e63946; }
+  h3   { color: #f59e0b; margin-top: 24px; }
+  .ok  { color: #10b981; }
+  .err { color: #ef4444; }
+  pre  { background: #1a1f2e; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+  button { background: #e63946; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; margin: 4px; }
+</style>
+</head>
+<body>
+<h2>VR-Arms — Тест API из браузера</h2>
+<p>Этот файл делает те же fetch-запросы что и script.js</p>
+
+<button onclick="testAll()">▶ Запустить все тесты</button>
+<button onclick="document.getElementById('log').innerHTML=''">Очистить</button>
+
+<div id="log"></div>
+
+<script>
+const BASE = 'api'; // относительный путь
+
+function log(html) {
+  document.getElementById('log').innerHTML += html;
+}
+
+async function testEndpoint(name, url, method='GET', body=null) {
+  log(`<h3>${name}</h3>`);
+  log(`<pre>→ ${method} ${url}</pre>`);
+  try {
+    const opts = { method, headers: {'Content-Type':'application/json'} };
+    if (body) opts.body = JSON.stringify(body);
+
+    const res  = await fetch(url, opts);
+    const text = await res.text();
+    log(`<pre>HTTP статус: ${res.status}</pre>`);
+
+    try {
+      const json = JSON.parse(text);
+      if (Array.isArray(json)) {
+        log(`<p class="ok">✅ Получено ${json.length} записей</p>`);
+        log(`<pre>${JSON.stringify(json.slice(0,2), null, 2)}${json.length > 2 ? '\n...' : ''}</pre>`);
+      } else if (json.error) {
+        log(`<p class="err">❌ Ошибка: ${json.error}</p>`);
+      } else {
+        log(`<p class="ok">✅ OK</p><pre>${JSON.stringify(json, null, 2)}</pre>`);
+      }
+    } catch(e) {
+      log(`<p class="err">❌ Не JSON! Ответ сервера:</p><pre>${escHtml(text.slice(0,500))}</pre>`);
+    }
+  } catch(e) {
+    log(`<p class="err">❌ Fetch failed: ${e.message}</p>`);
+    log(`<p>Убедись что:<br>1. Apache запущен в XAMPP<br>2. Сайт открыт через http://localhost/<br>3. Папка vr-arms находится в htdocs/</p>`);
+  }
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function testAll() {
+  document.getElementById('log').innerHTML = '';
+  log(`<p>URL страницы: <b>${location.href}</b></p>`);
+
+  await testEndpoint('📦 Товары',        `${BASE}/products.php`);
+  await testEndpoint('📊 Дашборд',       `${BASE}/users.php?action=dashboard`);
+  await testEndpoint('🛒 Заказы',        `${BASE}/orders.php`);
+  await testEndpoint('👥 Пользователи',  `${BASE}/users.php`);
+
+  log(`<h3>Итог</h3>`);
+  log(`<p>Если все ✅ — проблема только в script.js или index.html.<br>
+       Если есть ❌ — смотри текст ошибки выше.</p>`);
+  log(`<p><a href="test.php" style="color:#e63946">→ Открыть PHP-диагностику</a></p>`);
+}
+</script>
+</body>
+</html>

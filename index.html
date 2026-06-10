@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR-Arms — Игрушечное оружие</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('home')">
+      <span class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ствол -->
+          <rect x="2" y="22" width="36" height="10" rx="3" fill="var(--accent)"/>
+          <!-- Затвор / верх -->
+          <rect x="18" y="14" width="20" height="18" rx="3" fill="#e8ecf5"/>
+          <!-- Рукоять -->
+          <rect x="30" y="28" width="12" height="20" rx="3" fill="#e8ecf5"/>
+          <!-- Курок -->
+          <path d="M28 32 Q24 36 26 40 L30 38 Q28 35 30 32Z" fill="var(--accent)"/>
+          <!-- Предохранительная скоба -->
+          <path d="M28 38 Q30 44 34 44 L34 48 Q28 48 26 42Z" fill="#ccc"/>
+          <!-- Дуло -->
+          <rect x="0" y="24" width="6" height="6" rx="1.5" fill="var(--accent)"/>
+          <!-- Мушка -->
+          <rect x="4" y="21" width="3" height="3" rx="0.5" fill="#e8ecf5"/>
+          <!-- Затвор деталь -->
+          <rect x="20" y="16" width="16" height="4" rx="1" fill="#aab4cc"/>
+          <!-- Магазин -->
+          <rect x="31" y="44" width="10" height="6" rx="2" fill="#aab4cc"/>
+        </svg>
+      </span>
+      <span class="logo-text">VR<span class="accent">-Arms</span></span>
+    </div>
+
+    <nav id="main-nav">
+      <button class="nav-btn active" data-page="home">Главная</button>
+      <button class="nav-btn" data-page="catalog">Каталог</button>
+      <button class="nav-btn" data-page="about">О нас</button>
+      <button class="nav-btn" data-page="howto">Как заказать</button>
+      <button class="nav-btn admin-btn hidden" data-page="admin">⚙️ Админ</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" title="Сменить тему"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+      <button class="icon-btn cart-btn" id="cart-btn" onclick="navigate('cart')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> <span class="cart-badge hidden" id="cart-badge">0</span>
+      </button>
+      <div id="auth-area">
+        <button class="btn-primary" onclick="navigate('login')">Войти</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification hidden"></div>
+
+<!-- PAGES -->
+<main id="app">
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🔥 НОВАЯ КОЛЛЕКЦИЯ 2026</div>
+        <h1 class="hero-title">VR<span class="accent">-Arms</span></h1>
+        <p class="hero-sub">Игрушечное оружие нового поколения</p>
+        <p class="hero-desc">Коллекционные модели и игровые наборы высочайшего качества для настоящих ценителей</p>
+        <div class="hero-btns">
+          <button class="btn-primary btn-lg" onclick="navigate('catalog')">Смотреть каталог →</button>
+          <button class="btn-outline btn-lg" onclick="navigate('howto')">Как заказать</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-val">500+</span><span class="stat-lbl">Товаров</span></div>
+          <div class="stat"><span class="stat-val">10 000+</span><span class="stat-lbl">Покупателей</span></div>
+          <div class="stat"><span class="stat-val">4.9★</span><span class="stat-lbl">Рейтинг</span></div>
+          <div class="stat"><span class="stat-val">2 дня</span><span class="stat-lbl">Доставка</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div><h2>Хиты продаж</h2><p class="muted">Только реальные товары из ассортимента</p></div>
+        <button class="btn-outline" onclick="navigate('catalog')">Все товары →</button>
+      </div>
+      <div class="products-grid" id="home-products"></div>
+    </div>
+
+    <div class="section">
+      <div class="promo-banner">
+        <div>
+          <h3>Скидка 20% на первый заказ</h3>
+          <p class="muted">Зарегистрируйтесь и получите промокод <strong class="accent">VRARMS20</strong></p>
+        </div>
+        <button class="btn-primary btn-lg" onclick="navigate('register')">Получить скидку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG PAGE -->
+  <section id="page-catalog" class="page">
+    <div class="section">
+      <h1>Каталог</h1>
+      <div class="catalog-layout">
+        <aside class="filters-panel">
+          <h3>Фильтры</h3>
+          <div class="filter-group">
+            <label>Поиск</label>
+            <input type="text" id="search-input" placeholder="Название товара..." oninput="applyFilters()" />
+          </div>
+          <div class="filter-group">
+            <label>Категория</label>
+            <div id="category-filters">
+              <button class="cat-btn active" data-cat="all">Все</button>
+              <button class="cat-btn" data-cat="rifles">Автоматы</button>
+              <button class="cat-btn" data-cat="pistols">Пистолеты</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Цена, ₽</label>
+            <div class="price-range">
+              <input type="number" id="price-min" placeholder="От" oninput="applyFilters()" />
+              <input type="number" id="price-max" placeholder="До" oninput="applyFilters()" />
+            </div>
+          </div>
+          <button class="btn-outline w100" onclick="resetFilters()">Сбросить фильтры</button>
+        </aside>
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <span id="catalog-count" class="muted"></span>
+            <select id="sort-select" onchange="applyFilters()">
+              <option value="popular">По популярности</option>
+              <option value="price_asc">Цена: по возрастанию</option>
+              <option value="price_desc">Цена: по убыванию</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+          </div>
+          <div class="products-grid" id="catalog-products"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="page-about" class="page">
+    <div class="section narrow">
+      <div class="about-hero">
+        <h1>О компании <span class="accent">VR-Arms</span></h1>
+        <p class="muted">Ведущий интернет-магазин игрушечного оружия в России</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h2>Наша история</h2>
+          <p class="muted">VR-Arms основана в 2019 году командой энтузиастов, увлечённых военной историей и современными игровыми технологиями. Мы начинали с небольшого ассортимента, а сегодня являемся крупнейшим специализированным магазином игрушечного оружия в России.</p>
+          <p class="muted" style="margin-top:12px">Наша миссия — предоставить каждому покупателю возможность получить непередаваемые эмоции от реалистичных моделей высочайшего качества.</p>
+        </div>
+        <div class="about-icon-box">🏆</div>
+      </div>
+      <div class="cards-3">
+        <div class="card"><div class="card-icon">🎯</div><h3>Качество</h3><p class="muted">Все товары проходят строгий контроль качества. Мы работаем только с проверенными производителями.</p></div>
+        <div class="card"><div class="card-icon">🚚</div><h3>Доставка</h3><p class="muted">Быстрая доставка по всей России через СДЭК, Почту России и курьером. Срок — 2–7 рабочих дней.</p></div>
+        <div class="card"><div class="card-icon">🛡️</div><h3>Гарантия</h3><p class="muted">Гарантия 12 месяцев на все товары. Возврат в течение 14 дней без лишних вопросов.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PAGE -->
+  <section id="page-howto" class="page">
+    <div class="section narrow">
+      <h1 style="text-align:center">Как оформить заказ</h1>
+      <p class="muted" style="text-align:center;margin-bottom:48px">Простой процесс в 6 шагов</p>
+      <div class="steps">
+        <div class="step-card"><div class="step-icon">🔍</div><div><span class="step-num">01</span><h3>Выберите товар</h3><p class="muted">Просмотрите наш каталог, используйте фильтры. Нажмите на карточку для подробной информации.</p></div></div>
+        <div class="step-card"><div class="step-icon">🛒</div><div><span class="step-num">02</span><h3>Добавьте в корзину</h3><p class="muted">Нажмите «В корзину». Можно добавить несколько позиций перед оформлением заказа.</p></div></div>
+        <div class="step-card"><div class="step-icon">👤</div><div><span class="step-num">03</span><h3>Авторизуйтесь</h3><p class="muted">Войдите в личный кабинет или зарегистрируйтесь. Регистрация даёт скидку 20%!</p></div></div>
+        <div class="step-card"><div class="step-icon">📦</div><div><span class="step-num">04</span><h3>Оформите заказ</h3><p class="muted">Укажите адрес доставки, выберите удобный способ. Проверьте данные перед подтверждением.</p></div></div>
+        <div class="step-card"><div class="step-icon">💳</div><div><span class="step-num">05</span><h3>Оплатите</h3><p class="muted">Принимаем карты Visa/МИР, СБП, электронные кошельки и наложенный платёж.</p></div></div>
+        <div class="step-card"><div class="step-icon">🚚</div><div><span class="step-num">06</span><h3>Получите заказ</h3><p class="muted">Отслеживайте статус в личном кабинете. Доставка 2–7 дней.</p></div></div>
+      </div>
+      <div class="cards-2" style="margin-top:40px">
+        <div class="card">
+          <h3>💳 Способы оплаты</h3>
+          <div class="list-item">✓ Банковские карты (Visa, МИР, MC)</div>
+          <div class="list-item">✓ Система быстрых платежей (СБП)</div>
+          <div class="list-item">✓ ЮMoney, QIWI, WebMoney</div>
+          <div class="list-item">✓ Наличными при получении</div>
+        </div>
+        <div class="card">
+          <h3>🚚 Доставка</h3>
+          <div class="list-item">✓ СДЭК — 2–4 дня от 290 ₽</div>
+          <div class="list-item">✓ Почта России — 3–7 дней от 199 ₽</div>
+          <div class="list-item">✓ Курьер по Москве — от 490 ₽</div>
+          <div class="list-item">✓ Самовывоз из ПВЗ — бесплатно</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART PAGE -->
+  <section id="page-cart" class="page">
+    <div class="section narrow">
+      <h1>Корзина</h1>
+      <div id="cart-empty" class="empty-state hidden">
+        <div class="empty-icon">🛒</div>
+        <h2>Корзина пуста</h2>
+        <p class="muted">Добавьте товары из нашего каталога</p>
+        <button class="btn-primary btn-lg" onclick="navigate('catalog')">Перейти в каталог</button>
+      </div>
+      <div id="cart-content" class="cart-layout">
+        <div id="cart-items"></div>
+        <div class="cart-summary card">
+          <h3>Итог</h3>
+          <div id="cart-summary-items"></div>
+          <div class="cart-total">
+            <span>Итого</span>
+            <span class="accent" id="cart-total-price">0 ₽</span>
+          </div>
+          <button class="btn-primary w100 btn-lg" id="checkout-btn" onclick="checkout()">Оформить заказ</button>
+          <p class="muted small" id="cart-login-hint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN PAGE -->
+  <section id="page-login" class="page">
+    <div class="section narrow">
+      <div class="auth-card card">
+        <div class="auth-header">
+          <div class="auth-logo" style="display:flex;justify-content:center;margin-bottom:4px"><svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="22" width="36" height="10" rx="3" fill="#e63946"/><rect x="18" y="14" width="20" height="18" rx="3" fill="#e8ecf5"/><rect x="30" y="28" width="12" height="20" rx="3" fill="#e8ecf5"/><path d="M28 32 Q24 36 26 40 L30 38 Q28 35 30 32Z" fill="#e63946"/><path d="M28 38 Q30 44 34 44 L34 48 Q28 48 26 42Z" fill="#ccc"/><rect x="0" y="24" width="6" height="6" rx="1.5" fill="#e63946"/><rect x="4" y="21" width="3" height="3" rx="0.5" fill="#e8ecf5"/><rect x="20" y="16" width="16" height="4" rx="1" fill="#aab4cc"/><rect x="31" y="44" width="10" height="6" rx="2" fill="#aab4cc"/></svg></div>
+          <h2>Вход в аккаунт</h2>
+          <p class="muted">VR-Arms</p>
+        </div>
+        <div id="login-error" class="error-box hidden"></div>
+        <!-- OAuth кнопки -->
+        <div style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+            <span class="muted small">или войдите через</span>
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <a href="api/oauth_google.php"
+               style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+                      padding:11px;border-radius:10px;border:1px solid var(--border);
+                      background:transparent;color:var(--text);text-decoration:none;
+                      font-size:14px;font-weight:600;transition:all .2s"
+               onmouseover="this.style.borderColor='#4285F4';this.style.color='#4285F4'"
+               onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text)'">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+                <path d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z" fill="#FFC107"/>
+                <path d="M6.3 14.7l7.1 5.2C15.2 15.8 19.2 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 16.3 2 9.7 7.4 6.3 14.7z" fill="#FF3D00"/>
+                <path d="M24 46c5.5 0 10.5-1.9 14.3-5l-6.6-5.6C29.9 36.9 27.1 38 24 38c-6 0-10.6-3.1-11.7-7.5L5.1 36C8.5 42.4 15.7 46 24 46z" fill="#4CAF50"/>
+                <path d="M44.5 20H24v8.5h11.8C35 31.3 33 33.6 30.3 35l6.6 5.6C41.7 37.3 45 31.3 45 24c0-1.3-.2-2.7-.5-4z" fill="#1976D2"/>
+              </svg>
+              Google
+            </a>
+            <a href="api/oauth_vk.php"
+               style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+                      padding:11px;border-radius:10px;border:1px solid var(--border);
+                      background:transparent;color:var(--text);text-decoration:none;
+                      font-size:14px;font-weight:600;transition:all .2s"
+               onmouseover="this.style.borderColor='#0077FF';this.style.color='#0077FF'"
+               onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text)'">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="#0077FF">
+                <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4zm8.9 21.3c1.4 1.3 2.8 2.7 3.8 4.3.4.7.1 1.4-.7 1.5h-4.3c-1.1 0-1.7-.4-2.3-1.1-1-1.1-1.9-2.3-2.7-3.5-.3-.5-.6-.7-1.1-.7-.5 0-.8.3-.9.8-.1 1.5-.2 3-.1 4.5 0 .6-.2.9-.9.9H20c-3.3 0-6.3-1-9-3.3-2.8-2.5-4.9-5.5-6.8-8.8 0 0 0-.1-.1-.1-.3-.8.1-1.2 1-1.2h4.4c.6 0 1 .3 1.2.9.8 2 1.8 3.9 3.2 5.5.4.5.8.7 1.2.5.4-.2.5-.6.5-1V23c-.1-1.9-.7-3.3-1.4-3.5-.4-.1-.3-.7 0-.9.5-.4 1.3-.6 2.1-.6h6.8c.9.2 1 .6 1 1.5v5.1c0 .4.2.7.6.7.3 0 .6-.2.9-.5 1.2-1.7 2.2-3.6 3-5.5.2-.6.6-.9 1.2-.9h4.3c.2 0 .4 0 .6.1.5.2.7.6.4 1z"/>
+              </svg>
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Логин</label>
+          <input type="text" id="login-username" placeholder="Введите логин" />
+        </div>
+        <div class="form-group">
+          <label>Пароль</label>
+          <input type="password" id="login-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+        </div>
+        <button class="btn-primary w100 btn-lg" onclick="doLogin()">Войти</button>
+        <div class="auth-footer">
+          Нет аккаунта? <button class="link-btn" onclick="navigate('register')">Зарегистрироваться</button>
+        </div>
+        <div style="text-align:center;margin-top:10px">
+          <a href="forgot-password.html" style="color:var(--muted);font-size:13px;text-decoration:none">Забыли пароль?</a>
+        </div>
+        <div class="demo-hint">
+          🔑 Демо: <strong>admin / admin123</strong> или <strong>user / user123</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER PAGE -->
+  <section id="page-register" class="page">
+    <div class="section narrow">
+      <div class="auth-card card">
+        <h2 style="text-align:center;margin-bottom:8px">Регистрация</h2>
+        <p class="muted" style="text-align:center;margin-bottom:24px">Шаг <span id="reg-step-label">1</span> из 2</p>
+
+        <!-- OAuth кнопки для регистрации -->
+        <div style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+            <span class="muted small">быстрая регистрация</span>
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <a href="api/oauth_google.php" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;transition:all .2s" onmouseover="this.style.borderColor='#4285F4'" onmouseout="this.style.borderColor='var(--border)'">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z" fill="#FFC107"/><path d="M6.3 14.7l7.1 5.2C15.2 15.8 19.2 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 16.3 2 9.7 7.4 6.3 14.7z" fill="#FF3D00"/><path d="M24 46c5.5 0 10.5-1.9 14.3-5l-6.6-5.6C29.9 36.9 27.1 38 24 38c-6 0-10.6-3.1-11.7-7.5L5.1 36C8.5 42.4 15.7 46 24 46z" fill="#4CAF50"/><path d="M44.5 20H24v8.5h11.8C35 31.3 33 33.6 30.3 35l6.6 5.6C41.7 37.3 45 31.3 45 24c0-1.3-.2-2.7-.5-4z" fill="#1976D2"/></svg>
+              Google
+            </a>
+            <a href="api/oauth_vk.php" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;transition:all .2s" onmouseover="this.style.borderColor='#0077FF'" onmouseout="this.style.borderColor='var(--border)'">
+              <svg width="18" height="18" viewBox="0 0 48 48" fill="#0077FF"><path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4zm8.9 21.3c1.4 1.3 2.8 2.7 3.8 4.3.4.7.1 1.4-.7 1.5h-4.3c-1.1 0-1.7-.4-2.3-1.1-1-1.1-1.9-2.3-2.7-3.5-.3-.5-.6-.7-1.1-.7-.5 0-.8.3-.9.8-.1 1.5-.2 3-.1 4.5 0 .6-.2.9-.9.9H20c-3.3 0-6.3-1-9-3.3-2.8-2.5-4.9-5.5-6.8-8.8 0 0 0-.1-.1-.1-.3-.8.1-1.2 1-1.2h4.4c.6 0 1 .3 1.2.9.8 2 1.8 3.9 3.2 5.5.4.5.8.7 1.2.5.4-.2.5-.6.5-1V23c-.1-1.9-.7-3.3-1.4-3.5-.4-.1-.3-.7 0-.9.5-.4 1.3-.6 2.1-.6h6.8c.9.2 1 .6 1 1.5v5.1c0 .4.2.7.6.7.3 0 .6-.2.9-.5 1.2-1.7 2.2-3.6 3-5.5.2-.6.6-.9 1.2-.9h4.3c.2 0 .4 0 .6.1.5.2.7.6.4 1z"/></svg>
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+          <span class="muted small">или заполните форму</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <div id="reg-step1">
+          <div class="form-group"><label>Имя</label><input type="text" id="reg-name" placeholder="Ваше имя" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="email@example.com" /></div>
+          <div class="form-group"><label>Пароль</label><input type="password" id="reg-pass" placeholder="••••••••" /></div>
+          <div class="form-group"><label>Подтверждение</label><input type="password" id="reg-confirm" placeholder="Повторите пароль" /></div>
+          <button class="btn-primary w100 btn-lg" onclick="regStep1()">Далее →</button>
+        </div>
+
+        <div id="reg-step2" class="hidden">
+          <div style="text-align:center;margin-bottom:20px">
+            <div style="font-size:48px;margin-bottom:12px">📧</div>
+            <p class="muted">Код подтверждения отправлен на <strong id="reg-email-show"></strong></p>
+            <p class="accent small" id="reg-demo-code" style="margin-top:8px"></p>
+          </div>
+          <div class="form-group"><label>Код из письма</label><input type="text" id="reg-code" placeholder="6-значный код" /></div>
+          <button class="btn-primary w100 btn-lg" onclick="regVerify()">Подтвердить</button>
+        </div>
+
+        <div class="auth-footer" style="margin-top:16px">
+          <button class="link-btn" onclick="navigate('login')">Уже есть аккаунт? Войти</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CABINET PAGE -->
+  <section id="page-cabinet" class="page">
+    <div class="section">
+      <h1>Личный кабинет</h1>
+      <div class="cabinet-layout">
+
+        <!-- Сайдбар -->
+        <aside class="card cabinet-sidebar">
+          <div class="user-avatar"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div id="cabinet-name" class="cabinet-username"></div>
+          <div id="cabinet-email" class="muted small" style="margin-bottom:16px"></div>
+          <div class="cabinet-stats">
+            <div class="stat-box"><span class="stat-val accent" id="cabinet-orders-count">—</span><span class="muted small">Заказов</span></div>
+            <div class="stat-box"><span class="stat-val accent" id="cabinet-spent">—</span><span class="muted small">Потрачено</span></div>
+          </div>
+
+          <!-- Меню кабинета -->
+          <nav class="cabinet-nav" style="margin-top:20px">
+            <button class="cab-nav-btn active" onclick="showCabTab('orders')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> <span>Заказы</span></button>
+            <button class="cab-nav-btn" onclick="showCabTab('profile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> <span>Профиль</span></button>
+            <button class="cab-nav-btn" onclick="showCabTab('password')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Пароль</span></button>
+          </nav>
+        </aside>
+
+        <!-- Контент -->
+        <div class="cabinet-content">
+
+          <!-- ЗАКАЗЫ -->
+          <div id="cab-orders" class="cab-tab card">
+            <h3 style="margin-bottom:20px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> История заказов</h3>
+            <div id="orders-list"></div>
+          </div>
+
+          <!-- ПРОФИЛЬ -->
+          <div id="cab-profile" class="cab-tab card" style="display:none">
+            <h3 style="margin-bottom:24px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Редактировать профиль</h3>
+            <div id="profile-success" class="hidden" style="background:#10b98122;border:1px solid #10b98144;color:#10b981;padding:12px 16px;border-radius:10px;margin-bottom:16px;display:flex;align-items:center;gap:8px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Данные успешно сохранены</div>
+            <div class="form-group" style="margin-bottom:16px">
+              <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> Имя</label>
+              <input type="text" id="profile-name" placeholder="Введите новое имя" />
+            </div>
+            <div class="form-group" style="margin-bottom:24px">
+              <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Email</label>
+              <input type="email" id="profile-email" placeholder="Введите новый email" />
+            </div>
+            <button class="btn-primary" onclick="saveProfile()" style="padding:12px 28px">Сохранить изменения</button>
+          </div>
+
+          <!-- СМЕНА ПАРОЛЯ -->
+          <div id="cab-password" class="cab-tab card" style="display:none">
+            <h3 style="margin-bottom:24px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Изменить пароль</h3>
+            <div id="password-error" class="hidden" style="background:#ef444422;border:1px solid #ef444444;color:#ef4444;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:14px"></div>
+            <div id="password-success" class="hidden" style="background:#10b98122;border:1px solid #10b98144;color:#10b981;padding:12px 16px;border-radius:10px;margin-bottom:16px;display:flex;align-items:center;gap:8px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Пароль успешно изменён</div>
+            <div class="form-group" style="margin-bottom:16px">
+              <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg> Текущий пароль</label>
+              <input type="password" id="pwd-current" placeholder="Введите текущий пароль" />
+            </div>
+            <div class="form-group" style="margin-bottom:16px">
+              <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Новый пароль</label>
+              <input type="password" id="pwd-new" placeholder="Минимум 6 символов" />
+            </div>
+            <div class="form-group" style="margin-bottom:24px">
+              <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Подтвердите пароль</label>
+              <input type="password" id="pwd-confirm" placeholder="Повторите новый пароль" />
+            </div>
+            <button class="btn-primary" onclick="changePassword()" style="padding:12px 28px">Изменить пароль</button>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+              <p class="muted" style="font-size:13px;margin-bottom:8px">Забыли пароль?</p>
+              <a href="forgot-password.html" class="btn-outline" style="font-size:13px;display:flex;align-items:center;gap:6px;text-decoration:none;padding:10px 16px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Сбросить по email</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Модал: забыл пароль -->
+    <div id="forgot-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:var(--surface);border-radius:20px;border:1px solid var(--border);padding:36px;max-width:420px;width:100%;position:relative">
+        <button onclick="closeForgotModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer">×</button>
+        <h3 style="margin-bottom:8px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg> Сброс пароля</h3>
+        <p class="muted" style="font-size:14px;margin-bottom:20px">Введите email — отправим код для сброса пароля</p>
+        <div id="forgot-step1">
+          <div class="form-group" style="margin-bottom:16px">
+            <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px">Email</label>
+            <input type="email" id="forgot-email" placeholder="your@email.com" />
+          </div>
+          <button class="btn-primary w100" onclick="sendResetCode()" style="padding:12px">Отправить код</button>
+        </div>
+        <div id="forgot-step2" style="display:none">
+          <div style="background:#10b98122;border:1px solid #10b98144;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#10b981">
+            Код отправлен на <strong id="forgot-email-show"></strong><br>
+            <span id="forgot-demo-code" style="color:var(--muted)"></span>
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px">Код из письма</label>
+            <input type="text" id="forgot-code" placeholder="6-значный код" />
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px">Новый пароль</label>
+            <input type="password" id="forgot-new-pwd" placeholder="Минимум 6 символов" />
+          </div>
+          <button class="btn-primary w100" onclick="confirmResetCode()" style="padding:12px">Сохранить пароль</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ADMIN PAGE -->
+  <section id="page-admin" class="page">
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+        <h1>Панель администратора</h1>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="badge accent-badge">⚙️ Admin Mode</span>
+          <button class="btn-outline" onclick="loadAdminAll()" style="font-size:13px;padding:6px 14px">🔄 Обновить</button>
+        </div>
+      </div>
+      <div id="admin-debug" style="display:none;background:#ef444422;border:1px solid #ef444444;color:#ef4444;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:13px"></div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="dashboard">📊 Дашборд</button>
+        <button class="tab-btn" data-tab="products">📦 Товары</button>
+        <button class="tab-btn" data-tab="orders">🛒 Заказы</button>
+        <button class="tab-btn" data-tab="users">👥 Пользователи</button>
+        <button class="tab-btn" data-tab="payments">💳 Платежи</button>
+        <button class="tab-btn" data-tab="ozon">🟠 Ozon</button>
+        <button class="tab-btn" data-tab="chat">💬 Чат <span id="admin-chat-badge" style="display:none;background:#e63946;color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px">0</span></button>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="tab-dashboard" class="tab-content" style="display:none">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-icon">💰</div><div class="metric-val accent" id="m-revenue">92 160 ₽</div><div class="muted small">Выручка</div></div>
+          <div class="metric-card"><div class="metric-icon">📦</div><div class="metric-val" style="color:#3b82f6" id="m-orders">—</div><div class="muted small">Заказы</div></div>
+          <div class="metric-card"><div class="metric-icon">👥</div><div class="metric-val" style="color:#10b981" id="m-users">—</div><div class="muted small">Клиентов</div></div>
+          <div class="metric-card"><div class="metric-icon"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="22" width="36" height="10" rx="3" fill="#e63946"/><rect x="18" y="14" width="20" height="18" rx="3" fill="#e8ecf5"/><rect x="30" y="28" width="12" height="20" rx="3" fill="#e8ecf5"/><path d="M28 32 Q24 36 26 40 L30 38 Q28 35 30 32Z" fill="#e63946"/><path d="M28 38 Q30 44 34 44 L34 48 Q28 48 26 42Z" fill="#ccc"/><rect x="0" y="24" width="6" height="6" rx="1.5" fill="#e63946"/><rect x="4" y="21" width="3" height="3" rx="0.5" fill="#e8ecf5"/><rect x="20" y="16" width="16" height="4" rx="1" fill="#aab4cc"/><rect x="31" y="44" width="10" height="6" rx="2" fill="#aab4cc"/></svg></div><div class="metric-val" style="color:#f59e0b" id="m-products">4</div><div class="muted small">Товаров</div></div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-bottom:24px">Выручка по месяцам (тыс. ₽)</h3>
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div id="tab-products" class="tab-content" style="display:none">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+          <button class="btn-primary" onclick="openProductForm(null)">+ Добавить товар</button>
+        </div>
+        <div id="product-form" class="card hidden" style="margin-bottom:20px">
+          <h3 id="product-form-title" style="margin-bottom:20px">Новый товар</h3>
+          <!-- Блок фото -->
+          <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:20px;padding:16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
+            <div id="pf-preview" style="width:120px;height:120px;background:var(--bg);border-radius:12px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:60px;flex-shrink:0;overflow:hidden"><svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="22" width="36" height="10" rx="3" fill="#e63946"/><rect x="18" y="14" width="20" height="18" rx="3" fill="#e8ecf5"/><rect x="30" y="28" width="12" height="20" rx="3" fill="#e8ecf5"/><path d="M28 32 Q24 36 26 40 L30 38 Q28 35 30 32Z" fill="#e63946"/><path d="M28 38 Q30 44 34 44 L34 48 Q28 48 26 42Z" fill="#ccc"/><rect x="0" y="24" width="6" height="6" rx="1.5" fill="#e63946"/><rect x="4" y="21" width="3" height="3" rx="0.5" fill="#e8ecf5"/><rect x="20" y="16" width="16" height="4" rx="1" fill="#aab4cc"/><rect x="31" y="44" width="10" height="6" rx="2" fill="#aab4cc"/></svg></div>
+            <div style="flex:1">
+              <div class="form-group" style="margin-bottom:12px">
+                <label>📁 Загрузить фото с компьютера</label>
+                <input type="file" id="pf-file" accept="image/*" onchange="handleImageUpload(this)" style="padding:8px" />
+              </div>
+              <div style="text-align:center;color:var(--muted);font-size:12px;margin:8px 0">— или —</div>
+              <div class="form-group" style="margin-bottom:8px">
+                <label>🔗 Ссылка на фото (URL)</label>
+                <input type="text" id="pf-image-url" placeholder="https://example.com/image.jpg" oninput="handleImageUrl(this.value)" />
+              </div>
+              <p style="color:var(--muted);font-size:11px;margin-top:6px">JPG, PNG, WEBP до 5 МБ. Рекомендуемый размер: 800×800px</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group"><label>Название</label><input type="text" id="pf-name" /></div>
+            <div class="form-group"><label>Цена</label><input type="number" id="pf-price" /></div>
+            <div class="form-group"><label>Старая цена</label><input type="number" id="pf-old-price" /></div>
+            <div class="form-group"><label>Остаток</label><input type="number" id="pf-stock" /></div>
+            <div class="form-group"><label>Категория</label>
+              <select id="pf-category">
+                <option value="rifles">Автоматы</option>
+                <option value="pistols">Пистолеты</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Эмодзи (если нет фото)</label><input type="text" id="pf-image" placeholder="например: 💥 или оставь пустым" /></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Описание</label><textarea id="pf-desc" rows="3"></textarea></div>
+          </div>
+          <input type="hidden" id="pf-image-data" />
+          <input type="hidden" id="pf-id" />
+          <div style="display:flex;gap:12px;margin-top:16px">
+            <button class="btn-primary" onclick="saveProduct()">Сохранить</button>
+            <button class="btn-outline" onclick="closeProductForm()">Отмена</button>
+          </div>
+        </div>
+        <div class="card"><div class="table-wrap"><table id="products-table" class="data-table">
+          <thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Рейтинг</th><th>Действия</th></tr></thead>
+          <tbody id="products-tbody"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- Orders -->
+      <div id="tab-orders" class="tab-content" style="display:none">
+        <div class="card"><div class="table-wrap"><table class="data-table">
+          <thead><tr><th>ID</th><th>Дата</th><th>Клиент</th><th>Товары</th><th>Сумма</th><th>Статус</th></tr></thead>
+          <tbody id="orders-tbody"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- Users -->
+      <div id="tab-users" class="tab-content" style="display:none">
+        <div class="card"><div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Пользователь</th><th>Email</th><th>Заказов</th><th>Потрачено</th><th>Регистрация</th><th>Статус</th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- Платежи -->
+      <div id="tab-payments" class="tab-content" style="display:none">
+        <div class="card" style="margin-bottom:20px;padding:20px;background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>
+              <div style="font-weight:700;margin-bottom:4px">💳 ЮKassa — платёжный API</div>
+              <div class="muted small">Симуляция. Для боевого режима вставь shopId и secretKey в api/payment.php</div>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <div style="text-align:center;background:var(--surface);padding:10px 18px;border-radius:10px;border:1px solid var(--border)">
+                <div style="font-weight:800;font-size:18px;color:#10b981" id="pay-success-total">—</div>
+                <div class="muted small">Успешных</div>
+              </div>
+              <div style="text-align:center;background:var(--surface);padding:10px 18px;border-radius:10px;border:1px solid var(--border)">
+                <div style="font-weight:800;font-size:18px;color:#f59e0b" id="pay-pending-total">—</div>
+                <div class="muted small">В ожидании</div>
+              </div>
+              <div style="text-align:center;background:var(--surface);padding:10px 18px;border-radius:10px;border:1px solid var(--border)">
+                <div style="font-weight:800;font-size:18px;color:var(--accent)" id="pay-revenue-total">—</div>
+                <div class="muted small">Выручка</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3>История платежей</h3>
+            <button class="btn-outline" onclick="loadAdminPayments()" style="font-size:13px;padding:6px 14px">🔄 Обновить</button>
+          </div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>ID платежа</th><th>Заказ</th><th>Клиент</th><th>Сумма</th><th>Метод</th><th>Статус</th><th>Дата</th><th>Действие</th></tr></thead>
+            <tbody id="payments-tbody"></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- Чат -->
+      <div id="tab-chat" class="tab-content" style="display:none">
+        <div style="display:grid;grid-template-columns:280px 1fr;height:580px;background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow:hidden">
+          <!-- Список диалогов -->
+          <div style="border-right:1px solid var(--border);display:flex;flex-direction:column">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between">
+              Диалоги
+              <button class="btn-outline" onclick="loadAdminChat()" style="font-size:11px;padding:4px 10px">🔄</button>
+            </div>
+            <div id="admin-dialogs" style="flex:1;overflow-y:auto"></div>
+          </div>
+          <!-- Окно переписки -->
+          <div style="display:flex;flex-direction:column">
+            <div id="admin-chat-header" style="padding:14px 20px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px;color:var(--muted)">
+              Выберите диалог слева
+            </div>
+            <div id="admin-chat-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
+              <div style="text-align:center;color:var(--muted);padding:40px 0;font-size:14px">
+                💬 Выберите пользователя чтобы открыть переписку
+              </div>
+            </div>
+            <div id="admin-chat-input-area" style="display:none;padding:12px;border-top:1px solid var(--border);gap:8px">
+              <input type="text" id="admin-chat-input" placeholder="Написать ответ пользователю..." onkeydown="if(event.key==='Enter')adminSendMsg()" />
+              <button class="btn-primary" onclick="adminSendMsg()" style="padding:10px 20px;white-space:nowrap">Отправить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ozon -->
+      <div id="tab-ozon" class="tab-content" style="display:none">
+        <div class="card" style="margin-bottom:20px;padding:20px;background:color-mix(in srgb,#f57200 8%,transparent);border:1px solid color-mix(in srgb,#f57200 30%,transparent)">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div>
+              <div style="font-weight:700;margin-bottom:4px;font-size:16px">🟠 Интеграция с Ozon Seller API</div>
+              <div class="muted small">Импорт товаров и синхронизация цен из маркетплейса Ozon</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-left:auto;flex-wrap:wrap">
+              <button class="btn-outline" onclick="loadOzonProducts()" style="font-size:13px;padding:8px 16px">🔄 Загрузить с Ozon</button>
+              <button class="btn-primary"  onclick="syncOzonPrices()"  style="font-size:13px;padding:8px 16px">💰 Синх. цены</button>
+            </div>
+          </div>
+          <div id="ozon-status" style="display:none;margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3>Товары на Ozon</h3>
+            <div id="ozon-import-count" class="muted small"></div>
+          </div>
+          <div id="ozon-products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+            <div style="text-align:center;color:var(--muted);padding:40px;grid-column:1/-1">
+              Нажмите «Загрузить с Ozon» для получения товаров
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <section id="page-product" class="page">
+    <div class="section">
+      <button class="btn-outline" onclick="navigate('catalog')" style="margin-bottom:24px">← Назад в каталог</button>
+      <div class="product-detail card" id="product-detail-content"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CHAT WIDGET -->
+<div id="chat-widget" class="hidden">
+  <div class="chat-header">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="chat-avatar"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="22" width="36" height="10" rx="3" fill="#e63946"/><rect x="18" y="14" width="20" height="18" rx="3" fill="#e8ecf5"/><rect x="30" y="28" width="12" height="20" rx="3" fill="#e8ecf5"/><path d="M28 32 Q24 36 26 40 L30 38 Q28 35 30 32Z" fill="#e63946"/><path d="M28 38 Q30 44 34 44 L34 48 Q28 48 26 42Z" fill="#ccc"/><rect x="0" y="24" width="6" height="6" rx="1.5" fill="#e63946"/><rect x="4" y="21" width="3" height="3" rx="0.5" fill="#e8ecf5"/><rect x="20" y="16" width="16" height="4" rx="1" fill="#aab4cc"/><rect x="31" y="44" width="10" height="6" rx="2" fill="#aab4cc"/></svg></div>
+      <div><div style="font-weight:700;font-size:14px">VR-Arms Помощник</div><div class="online-dot">● Онлайн</div></div>
+    </div>
+    <button onclick="toggleChat()" class="chat-close">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Здравствуйте! Напишите ваш вопрос — мы ответим в ближайшее время.</div>
+  </div>
+  <div id="chat-not-logged" style="display:none;padding:12px 14px;background:color-mix(in srgb,var(--accent) 10%,transparent);border-top:1px solid var(--border);font-size:13px;text-align:center;color:var(--muted)">
+    <a href="#" onclick="navigate('login');toggleChat();return false;" style="color:var(--accent);font-weight:600">Войдите в аккаунт</a> чтобы написать сообщение
+  </div>
+  <div class="chat-input-area" id="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter')sendChat()" />
+    <button onclick="sendChat()" class="chat-send">→</button>
+  </div>
+</div>
+<button class="chat-fab" onclick="toggleChat()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+
+<script src="script.js"></script>
+</body>
+</html>
